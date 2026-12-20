@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İstanbul Yolları | Ulaşım Coğrafyası Perspektifi</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts: Plus Jakarta Sans, Newsreader & Material Symbols Rounded -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Roboto+Flex:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+
+    <!-- Leaflet Harita CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+    <!-- Material Web (M3) -->
+    <script type="importmap">
+      {
+        "imports": {
+          "@material/web/": "https://esm.run/@material/web/"
+        }
+      }
+    </script>
+    <script type="module">
+      import '@material/web/all.js';
+      import {styles as typescaleStyles} from '@material/web/typography/md-typescale-styles.js';
+      document.adoptedStyleSheets.push(typescaleStyles.styleSheet);
+    </script>
+    <!-- amCharts 5 -->
+    <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+</head>
+<body>
+
+    <!-- Material 3 Top App Bar -->
+    <header class="m3-top-app-bar">
+        <div class="app-bar-inner">
+            <div class="brand">
+                <span class="material-symbols-rounded brand-icon">explore</span>
+                <span class="brand-title">İstanbul Yolları</span>
+            </div>
+            <nav class="nav-actions" aria-label="Bölüm navigasyonu">
+                <md-text-button href="#giris">Giriş</md-text-button>
+                <md-text-button href="#tarihce">Tarihçe</md-text-button>
+                <md-text-button href="#sorun">Trafik Sorunu</md-text-button>
+                <md-text-button href="#olcekler">Analiz</md-text-button>
+                <md-text-button href="#harita-bolumu">Harita</md-text-button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Material 3 Expressive Hero Container -->
+    <section class="hero-wrapper">
+        <div class="hero-surface">
+            <div class="hero-chip">
+                <span class="material-symbols-rounded">explore</span>
+                Ulaşım Coğrafyası Çalışması
+            </div>
+            <h1 class="display-title">İstanbul Trafiği: Geçmişten Günümüze Sorunlar ve Çözüm Arayışları</h1>
+            <p class="hero-lead">
+                Lorem ipsum dolor sit amet.
+            </p>
+            <div class="hero-cta-group">
+                <md-filled-button class="m3-filled-button" href="#tarihce">
+                    İncelemeye Başla
+                    <span slot="icon" class="material-symbols-rounded">arrow_downward</span>
+                </md-filled-button>
+            </div>
+        </div>
+    </section>
+        
+    <section id="tarihce" class="section-block">
+    <div class="section-header">
+        <span class="overline">01 · SORUNUN KÖKENİ</span>
+        <h2>Bugünkü Trafiği Yaratan 4 Tarihsel Eşik</h2>
+        <p class="body-text">Sayfayı aşağı kaydırdıkça kentin mekânsal dönüşümünü harita üzerinde takip edebilirsiniz.</p>
+    </div>
+
+    <div class="scrolly-container">
+        <!-- SOL SÜTUN: Kaydırılan Tarih Kartları -->
+        <div class="scrolly-steps">
+            
+            <div class="scrolly-card active" data-lat="41.0165" data-lng="28.9950" data-zoom="13" data-label="Tarihi Yarımada - Kadıköy Deniz & Banliyö Aksı">
+                <span class="overline">1950 ÖNCESİ</span>
+                <h3>Deniz ve Raylı Sistem Odaklı Kompakt Kent</h3>
+                <p><strong>Ne Oldu?</strong> Ulaşım; vapur iskeleleri, banliyö trenleri ve tramvay hatları etrafında şekilleniyordu.</p>
+                <p><strong>Coğrafi Sonuç:</strong> Yerleşimler kıyı şeridi ve istasyonların yürüme mesafesinde kaldı; trafik sıkışıklığı yaşanmıyordu.</p>
+            </div>
+
+            <div class="scrolly-card" data-lat="41.0138" data-lng="28.9480" data-zoom="14" data-label="Vatan ve Millet Caddeleri Karayolu Hamlesi">
+                <span class="overline">1950 – 1960 DÖNEMİ</span>
+                <h3>Marshall Yardımları ve Karayolu Hamlesi</h3>
+                <p><strong>Ne Oldu?</strong> Demiryolu yatırımları durdurulup dış kredilerle Vatan ve Millet Caddeleri gibi geniş bulvarlar açıldı.</p>
+                <p><strong>Coğrafi Sonuç:</strong> Kent içi ulaşımda otomobil ve lastik tekerlekli taşımacılık tek seçenek haline getirildi.</p>
+            </div>
+
+            <div class="scrolly-card" data-lat="41.0350" data-lng="28.8950" data-zoom="12" data-label="Sanayi Çeperleri ve Plansız Saçaklanma">
+                <span class="overline">1960 – 1980 DÖNEMİ</span>
+                <h3>Sanayileşme, İç Göç ve Plansız Saçaklanma</h3>
+                <p><strong>Ne Oldu?</strong> Anadolu’dan gelen yoğun göçle kent çeperlerinde hızla plansız mahalleler oluştu.</p>
+                <p><strong>Coğrafi Sonuç:</strong> Toplu taşıma bu hıza yetişemeyince dolmuş ve minibüs hatları ana ulaşım modeline dönüştü.</p>
+            </div>
+
+            <div class="scrolly-card" data-lat="41.0456" data-lng="29.0342" data-zoom="13" data-label="15 Temmuz Şehitler Köprüsü (1973) & Çevre Yolu">
+                <span class="overline">1973 VE SONRASI</span>
+                <h3>Boğaz Köprüleri ve Kuzeye Yayılma</h3>
+                <p><strong>Ne Oldu?</strong> 1. ve 2. Boğaz Köprüleri ile çevre yollarının açılması kıtalararası otomobil geçişini kolaylaştırdı.</p>
+                <p><strong>Coğrafi Sonuç:</strong> Kent doğu-batı aksında aşırı uzadı; Mecidiyeköy gibi bağlantı düğümleri kalıcı darboğazlara dönüştü.</p>
+            </div>
+
+        </div>
+
+        <!-- SAĞ SÜTUN: Ekrana Yapışık (Sticky) Harita -->
+        <div class="scrolly-map-wrapper">
+            <div class="scrolly-map-box">
+                <div id="history-map"></div>
+                    <div id="history-map-caption" class="map-caption-pill">
+                        Tarihi Yarımada - Kadıköy Deniz & Banliyö Aksı
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+        <!-- Bölüm 4: İnteraktif Harita -->
+        <section id="harita-bolumu" class="section-block">
+            <div class="section-header">
+                <span class="overline">04 · MEKÂNSAL GÖRSELLEŞTİRME</span>
+                <h2>Çalışma Alanı Haritası</h2>
+            </div>
+            <p class="body-text">
+                Aşağıdaki Material 3 filtre etiketlerini kullanarak çalışma alanını mikro, mezo ve makro ölçeklerde inceleyebilirsin.
+            </p>
+
+            <div class="map-chip-bar" role="group" aria-label="Harita ölçek filtreleri">
+                <md-filter-chip
+                    label="Mikro Odak (Peronlar)"
+                    selected
+                    data-lat="41.0668"
+                    data-lng="28.9958"
+                    data-zoom="17"
+                    data-title="Mikro Odak: Mecidiyeköy İETT Peronları Bölgesi"
+                    data-desc="Yaya sirkülasyonu, durak yanaşma düzeni ve aktarma noktası ayrıntısı.">
+                </md-filter-chip>
+                <md-filter-chip
+                    label="Mezo Odak (Mecidiyeköy &amp; D-100)"
+                    data-lat="41.0675"
+                    data-lng="28.9935"
+                    data-zoom="15"
+                    data-title="Mezo Odak: Mecidiyeköy Aktarma Düğümü ve D-100"
+                    data-desc="Ana arter kesişimi, toplu taşıma entegrasyonu ve çevre akslarla bağlantı.">
+                </md-filter-chip>
+                <md-filter-chip
+                    label="Makro Odak (Çeper Bağlantıları)"
+                    data-lat="41.0650"
+                    data-lng="28.9400"
+                    data-zoom="12"
+                    data-title="Makro Odak: Kent İçi Ana Koridorlar ve Çeper Bağlantıları"
+                    data-desc="Bölgesel erişilebilirlik, ana geçiş aksları ve kentsel hareketlilik örüntüsü.">
+                </md-filter-chip>
+            </div>
+
+            <div class="map-info-banner" id="map-status-banner">
+                <span class="material-symbols-rounded">my_location</span>
+                <div>
+                    <strong id="map-status-title">Mikro Odak: Mecidiyeköy İETT Peronları Bölgesi</strong>
+                    <span id="map-status-desc">Yaya sirkülasyonu, durak yanaşma düzeni ve aktarma noktası ayrıntısı.</span>
+                </div>
+            </div>
+
+            <div class="map-frame">
+                <div id="map"></div>
+            </div>
+        </section>
+
+        <!-- Bölüm 5: Gelecek ve Çözüm -->
+        <section id="cozum" class="section-block">
+            <div class="section-header">
+                <span class="overline">05 · GELECEK PERSPEKTİFİ</span>
+                <h2>Mekânsal Müdahale ve Öneriler</h2>
+            </div>
+            <p class="body-text">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Bu bölümde ulaşım politikaları ve olası çözüm önerileri değerlendirilecek.
+            </p>
+            <div class="m3-callout-card">
+                <span class="material-symbols-rounded callout-icon">lightbulb</span>
+                <p>
+                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Geleceğin ulaşımı için çözüm önerileri burada özetlenecek."
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="m3-footer">
+        <p>İstanbul Yolları · Ulaşım Coğrafyası Çalışması · Material Design 3 &amp; Leaflet</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
