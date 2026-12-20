@@ -29,6 +29,7 @@
       import {styles as typescaleStyles} from '@material/web/typography/md-typescale-styles.js';
       document.adoptedStyleSheets.push(typescaleStyles.styleSheet);
     </script>
+
     <!-- amCharts 5 -->
     <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
     <script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
@@ -53,128 +54,135 @@
         </div>
     </header>
 
-    <!-- Material 3 Expressive Hero Container -->
-    <section class="hero-wrapper">
-        <div class="hero-surface">
-            <div class="hero-chip">
-                <span class="material-symbols-rounded">explore</span>
-                Ulaşım Coğrafyası Çalışması
+    <main>
+        <!-- Material 3 Expressive Hero Container -->
+        <section id="giris" class="hero-wrapper">
+            <div class="hero-surface">
+                <div class="hero-chip">
+                    <span class="material-symbols-rounded">explore</span>
+                    Ulaşım Coğrafyası Çalışması
+                </div>
+                <h1 class="display-title">İstanbul Trafiği: Geçmişten Günümüze Sorunlar ve Çözüm Arayışları</h1>
+                <p class="hero-lead">
+                    Lorem ipsum dolor sit amet.
+                </p>
+                <div class="hero-cta-group">
+                    <md-filled-button class="m3-filled-button" href="#tarihce">
+                        İncelemeye Başla
+                        <span slot="icon" class="material-symbols-rounded">arrow_downward</span>
+                    </md-filled-button>
+                </div>
             </div>
-            <h1 class="display-title">İstanbul Trafiği: Geçmişten Günümüze Sorunlar ve Çözüm Arayışları</h1>
-            <p class="hero-lead">
-                Lorem ipsum dolor sit amet.
-            </p>
-            <div class="hero-cta-group">
-                <md-filled-button class="m3-filled-button" href="#tarihce">
-                    İncelemeye Başla
-                    <span slot="icon" class="material-symbols-rounded">arrow_downward</span>
-                </md-filled-button>
-            </div>
-        </div>
-    </section>
-        
-    <section id="tarihce" class="section-block">
-    <div class="section-header">
-        <span class="overline">01 · SORUNUN KÖKENİ</span>
-        <h2>Bugünkü Trafiği Yaratan 4 Tarihsel Eşik</h2>
-        <p class="body-text">Sayfayı aşağı kaydırdıkça kentin mekânsal dönüşümünü harita üzerinde takip edebilirsiniz.</p>
-    </div>
+        </section>
 
-    <div class="scrolly-container">
-        <!-- SOL SÜTUN: Kaydırılan Tarih Kartları -->
-        <div class="scrolly-steps">
-            
-            <div class="scrolly-card active" data-lat="41.0165" data-lng="28.9950" data-zoom="13" data-label="Tarihi Yarımada - Kadıköy Deniz & Banliyö Aksı">
-                <span class="overline">1950 ÖNCESİ</span>
-                <h3>Deniz ve Raylı Sistem Odaklı Kompakt Kent</h3>
-                <p><strong>Ne Oldu?</strong> Ulaşım; vapur iskeleleri, banliyö trenleri ve tramvay hatları etrafında şekilleniyordu.</p>
-                <p><strong>Coğrafi Sonuç:</strong> Yerleşimler kıyı şeridi ve istasyonların yürüme mesafesinde kaldı; trafik sıkışıklığı yaşanmıyordu.</p>
+        <!-- Bölüm 1: Tarihsel Akış (Solda Akış Kartları, Sağ Üstte Görsel, Sağ Altta Harita) -->
+        <section id="tarihce" class="section-block">
+            <div class="section-header">
+                <span class="overline">01 · SORUNUN KÖKENİ</span>
+                <h2>Bugünkü Trafiği Yaratan 4 Tarihsel Eşik</h2>
+                <p class="body-text">Sayfayı aşağı kaydırdıkça kentin mekânsal dönüşümünü sağ alttaki harita ve sağ üstteki görseller üzerinden takip edebilirsiniz.</p>
             </div>
 
-            <div class="scrolly-card" data-lat="41.0138" data-lng="28.9480" data-zoom="14" data-label="Vatan ve Millet Caddeleri Karayolu Hamlesi">
-                <span class="overline">1950 – 1960 DÖNEMİ</span>
-                <h3>Marshall Yardımları ve Karayolu Hamlesi</h3>
-                <p><strong>Ne Oldu?</strong> Demiryolu yatırımları durdurulup dış kredilerle Vatan ve Millet Caddeleri gibi geniş bulvarlar açıldı.</p>
-                <p><strong>Coğrafi Sonuç:</strong> Kent içi ulaşımda otomobil ve lastik tekerlekli taşımacılık tek seçenek haline getirildi.</p>
-            </div>
+            <div class="scrolly-container">
 
-            <div class="scrolly-card" data-lat="41.0350" data-lng="28.8950" data-zoom="12" data-label="Sanayi Çeperleri ve Plansız Saçaklanma">
-                <span class="overline">1960 – 1980 DÖNEMİ</span>
-                <h3>Sanayileşme, İç Göç ve Plansız Saçaklanma</h3>
-                <p><strong>Ne Oldu?</strong> Anadolu’dan gelen yoğun göçle kent çeperlerinde hızla plansız mahalleler oluştu.</p>
-                <p><strong>Coğrafi Sonuç:</strong> Toplu taşıma bu hıza yetişemeyince dolmuş ve minibüs hatları ana ulaşım modeline dönüştü.</p>
-            </div>
+                <!-- SOL SÜTUN: Kaydırılan Tarih Akışı -->
+                <div class="scrolly-steps">
+                    <div class="scrolly-card active" data-lat="41.0165" data-lng="28.9950" data-zoom="13" data-label="Tarihi Yarımada - Kadıköy Deniz & Banliyö Aksı">
+                        <span class="overline">1950 ÖNCESİ</span>
+                        <h3>Deniz ve Raylı Sistem Odaklı Kompakt Kent</h3>
+                        <p><strong>Ne Oldu?</strong> Ulaşım; vapur iskeleleri, banliyö trenleri ve tramvay hatları etrafında şekilleniyordu.</p>
+                        <p><strong>Coğrafi Sonuç:</strong> Yerleşimler kıyı şeridi ve istasyonların yürüme mesafesinde kaldı; trafik sıkışıklığı yaşanmıyordu.</p>
+                    </div>
 
-            <div class="scrolly-card" data-lat="41.0456" data-lng="29.0342" data-zoom="13" data-label="15 Temmuz Şehitler Köprüsü (1973) & Çevre Yolu">
-                <span class="overline">1973 VE SONRASI</span>
-                <h3>Boğaz Köprüleri ve Kuzeye Yayılma</h3>
-                <p><strong>Ne Oldu?</strong> 1. ve 2. Boğaz Köprüleri ile çevre yollarının açılması kıtalararası otomobil geçişini kolaylaştırdı.</p>
-                <p><strong>Coğrafi Sonuç:</strong> Kent doğu-batı aksında aşırı uzadı; Mecidiyeköy gibi bağlantı düğümleri kalıcı darboğazlara dönüştü.</p>
-            </div>
+                    <div class="scrolly-card" data-lat="41.0138" data-lng="28.9480" data-zoom="14" data-label="Vatan ve Millet Caddeleri Karayolu Hamlesi">
+                        <span class="overline">1950 – 1960 DÖNEMİ</span>
+                        <h3>Marshall Yardımları ve Karayolu Hamlesi</h3>
+                        <p><strong>Ne Oldu?</strong> Demiryolu yatırımları durdurulup dış kredilerle Vatan ve Millet Caddeleri gibi geniş bulvarlar açıldı.</p>
+                        <p><strong>Coğrafi Sonuç:</strong> Kent içi ulaşımda otomobil ve lastik tekerlekli taşımacılık tek seçenek haline getirildi.</p>
+                    </div>
 
-        </div>
+                    <div class="scrolly-card" data-lat="41.0350" data-lng="28.8950" data-zoom="12" data-label="Sanayi Çeperleri ve Plansız Saçaklanma">
+                        <span class="overline">1960 – 1980 DÖNEMİ</span>
+                        <h3>Sanayileşme, İç Göç ve Plansız Saçaklanma</h3>
+                        <p><strong>Ne Oldu?</strong> Anadolu’dan gelen yoğun göçle kent çeperlerinde hızla plansız mahalleler oluştu.</p>
+                        <p><strong>Coğrafi Sonuç:</strong> Toplu taşıma bu hıza yetişemeyince dolmuş ve minibüs hatları ana ulaşım modeline dönüştü.</p>
+                    </div>
 
-        <!-- SAĞ SÜTUN: Ekrana Yapışık (Sticky) Harita -->
-        <div class="scrolly-map-wrapper">
-            <div class="scrolly-map-box">
-                <div id="history-map"></div>
-                    <div id="history-map-caption" class="map-caption-pill">
-                        Tarihi Yarımada - Kadıköy Deniz & Banliyö Aksı
+                    <div class="scrolly-card" data-lat="41.0456" data-lng="29.0342" data-zoom="13" data-label="15 Temmuz Şehitler Köprüsü (1973) & Çevre Yolu">
+                        <span class="overline">1973 VE SONRASI</span>
+                        <h3>Boğaz Köprüleri ve Kuzeye Yayılma</h3>
+                        <p><strong>Ne Oldu?</strong> 1. ve 2. Boğaz Köprüleri ile çevre yollarının açılması kıtalararası otomobil geçişini kolaylaştırdı.</p>
+                        <p><strong>Coğrafi Sonuç:</strong> Kent doğu-batı aksında aşırı uzadı; Mecidiyeköy gibi bağlantı düğümleri kalıcı darboğazlara dönüştü.</p>
                     </div>
                 </div>
+
+                <!-- SAĞ SÜTUN: Üstte Görsel Kutusu, Altta Yapışık (Sticky) Harita -->
+                <div class="scrolly-map-wrapper">
+                    <!-- SAĞ ÜST: Görsel + Galeri Butonu -->
+                    <div class="card-media-box">
+                        <img src="kopru1-yapim.jpg" alt="Dönem Arşiv Fotoğrafı">
+                        <button type="button" class="gallery-trigger-btn" data-title="1973 Boğaz Köprüsü Açılışı" data-gallery="BURAYA_ILK_DOSYA_ADI.jpg, BURAYA_IKINCI_DOSYA_ADI.jpg">
+                            <span class="material-symbols-rounded">photo_library</span>
+                            Tüm Fotoğrafları Gör
+                        </button>
+                    </div>
+
+                    <!-- SAĞ ALT: Harita -->
+                    <div class="scrolly-map-box">
+                        <div id="history-map"></div>
+                        <div id="history-map-caption" class="map-caption-pill">
+                            Tarihi Yarımada - Kadıköy Deniz &amp; Banliyö Aksı
+                        </div>
+                    </div>
+                </div>
+
             </div>
-        </div>
-    </section>
+        </section>
 
-
-        <!-- Bölüm 4: İnteraktif Harita -->
-        <section id="harita-bolumu" class="section-block">
+        <!-- Bölüm 2: Saha Vaka Analizleri -->
+        <section id="harita-analiz" class="section-block">
             <div class="section-header">
-                <span class="overline">04 · MEKÂNSAL GÖRSELLEŞTİRME</span>
-                <h2>Çalışma Alanı Haritası</h2>
-            </div>
-            <p class="body-text">
-                Aşağıdaki Material 3 filtre etiketlerini kullanarak çalışma alanını mikro, mezo ve makro ölçeklerde inceleyebilirsin.
-            </p>
-
-            <div class="map-chip-bar" role="group" aria-label="Harita ölçek filtreleri">
-                <md-filter-chip
-                    label="Mikro Odak (Peronlar)"
-                    selected
-                    data-lat="41.0668"
-                    data-lng="28.9958"
-                    data-zoom="17"
-                    data-title="Mikro Odak: Mecidiyeköy İETT Peronları Bölgesi"
-                    data-desc="Yaya sirkülasyonu, durak yanaşma düzeni ve aktarma noktası ayrıntısı.">
-                </md-filter-chip>
-                <md-filter-chip
-                    label="Mezo Odak (Mecidiyeköy &amp; D-100)"
-                    data-lat="41.0675"
-                    data-lng="28.9935"
-                    data-zoom="15"
-                    data-title="Mezo Odak: Mecidiyeköy Aktarma Düğümü ve D-100"
-                    data-desc="Ana arter kesişimi, toplu taşıma entegrasyonu ve çevre akslarla bağlantı.">
-                </md-filter-chip>
-                <md-filter-chip
-                    label="Makro Odak (Çeper Bağlantıları)"
-                    data-lat="41.0650"
-                    data-lng="28.9400"
-                    data-zoom="12"
-                    data-title="Makro Odak: Kent İçi Ana Koridorlar ve Çeper Bağlantıları"
-                    data-desc="Bölgesel erişilebilirlik, ana geçiş aksları ve kentsel hareketlilik örüntüsü.">
-                </md-filter-chip>
+                <span class="overline">02 · SAHA VAKA ANALİZLERİ</span>
+                <h2>İstanbul'un Kritik Ulaşım Düğümleri ve Koridorları</h2>
+                <p class="body-text">Farklı coğrafi ölçeklerdeki darboğazları incelemek için kategori seçin veya harita üzerindeki noktalara tıklayın.</p>
             </div>
 
-            <div class="map-info-banner" id="map-status-banner">
-                <span class="material-symbols-rounded">my_location</span>
-                <div>
-                    <strong id="map-status-title">Mikro Odak: Mecidiyeköy İETT Peronları Bölgesi</strong>
-                    <span id="map-status-desc">Yaya sirkülasyonu, durak yanaşma düzeni ve aktarma noktası ayrıntısı.</span>
+            <!-- Kategori Filtre Çipleri -->
+            <div class="case-filter-bar">
+                <button class="case-chip active" data-category="all">Tümü (12 Vaka)</button>
+                <button class="case-chip" data-category="node">Aktarma Düğümleri</button>
+                <button class="case-chip" data-category="junction">Kritik Kavşaklar</button>
+                <button class="case-chip" data-category="corridor">D-100 &amp; Boğaz Geçişleri</button>
+            </div>
+
+            <!-- D-100 Batı-Doğu Koridoru Hızlı Seçim Şeridi -->
+            <div class="corridor-strip">
+                <span class="corridor-label">D-100 Koridor Akışı:</span>
+                <div class="corridor-nodes" id="d100-strip">
+                    <!-- JS ile otomatik dolacak -->
                 </div>
             </div>
 
-            <div class="map-frame">
-                <div id="map"></div>
+            <!-- Harita + Fotoğraflı Detay Kartı (Yan Yana) -->
+            <div class="case-study-grid">
+                <div class="map-frame map-wrapper-relative">
+                    <div id="map"></div>
+                </div>
+
+                <!-- Sağdaki Görsel Vaka Kartı -->
+                <aside class="case-detail-card" id="case-detail-card">
+                    <div class="case-image-wrapper">
+                        <img id="case-img" src="https://wikimedia.org" alt="Saha Görünümü">
+                        <span class="case-badge" id="case-badge">Aktarma Düğümü</span>
+                        <div class="congestion-pill" id="case-congestion">Yoğunluk Eşiği: %88</div>
+                    </div>
+                    <div class="case-detail-body">
+                        <span class="overline" id="case-scale">MİKRO ÖLÇEK ANALİZİ</span>
+                        <h3 id="case-title">Mecidiyeköy İETT Peronları</h3>
+                        <p id="case-problem"><strong>Coğrafi Sorun:</strong> Çok sayıda otobüs hattının, Metrobüs ve M2 Metro çıkışlarıyla aynı dar meydan kesitinde çakışması.</p>
+                        <p id="case-solution"><strong>Modern Çözüm Önerisi:</strong> Besleyici otobüs hatlarının çeper istasyonlara (Kağıthane/Gayrettepe) dağıtılması ve yaya öncelikli meydan düzenlemesi.</p>
+                    </div>
+                </aside>
             </div>
         </section>
 
@@ -194,7 +202,6 @@
                 </p>
             </div>
         </section>
-
     </main>
 
     <footer class="m3-footer">
@@ -202,5 +209,21 @@
     </footer>
 
     <script src="script.js"></script>
+
+    <!-- ORTAK M3 GALERİ PENCERESİ (MODAL) -->
+    <div id="m3-gallery-modal" class="gallery-modal-backdrop" aria-hidden="true">
+        <div class="gallery-modal-surface">
+            <div class="gallery-modal-header">
+                <h3 id="gallery-modal-title">Arşiv Galerisi</h3>
+                <button type="button" id="close-gallery-btn" class="gallery-close-btn" aria-label="Kapat">
+                    <span class="material-symbols-rounded">close</span>
+                </button>
+            </div>
+            <div id="gallery-modal-grid" class="gallery-modal-grid">
+                <!-- Fotoğraflar buraya otomatik dolacak -->
+            </div>
+        </div>
+    </div>
+
 </body>
 </html>

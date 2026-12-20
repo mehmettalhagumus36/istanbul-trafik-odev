@@ -1,4 +1,36 @@
 document.addEventListener('DOMContentLoaded', () => {
+        // --- M3 GALERİ PENCERESİ YÖNETİMİ ---
+    const galleryModal = document.getElementById('m3-gallery-modal');
+    const galleryTitle = document.getElementById('gallery-modal-title');
+    const galleryGrid = document.getElementById('gallery-modal-grid');
+    const closeGalleryBtn = document.getElementById('close-gallery-btn');
+
+    document.querySelectorAll('.gallery-trigger-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const images = btn.dataset.gallery.split(',').map(item => item.trim());
+            const title = btn.dataset.title || 'Arşiv Galerisi';
+
+            galleryTitle.textContent = title;
+            galleryGrid.innerHTML = images
+                .map(src => `<img src="${src}" alt="${title}" loading="lazy">`)
+                .join('');
+
+            galleryModal.classList.add('open');
+        });
+    });
+
+    const closeModal = () => galleryModal.classList.remove('open');
+
+    if (closeGalleryBtn) closeGalleryBtn.addEventListener('click', closeModal);
+    if (galleryModal) {
+        galleryModal.addEventListener('click', (e) => {
+            if (e.target === galleryModal) closeModal();
+        });
+    }
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && galleryModal.classList.contains('open')) closeModal();
+    });
+
     // 1. SCROLLYTELLING TARİH HARİTASI
     const historyMapEl = document.getElementById('history-map');
     const scrollyCards = document.querySelectorAll('.scrolly-card');

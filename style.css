@@ -660,12 +660,26 @@ md-tabs {
 /* Sağdaki Sabit Harita Kutusu */
 .scrolly-map-wrapper {
     position: sticky;
-    top: 100px; /* Üst menünün hemen altında sabitlenir */
+    top: 90px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: calc(100vh - 110px);
+}
+
+.scrolly-map-wrapper .card-media-box {
+    flex: 0 0 38%;
+    height: auto;
+    margin-bottom: 0;
+    border-radius: var(--md-sys-shape-corner-extra-large);
+    border: 1px solid var(--md-sys-color-surface-container-highest);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
 }
 
 .scrolly-map-box {
+    flex: 1;
+    min-height: 280px;
     position: relative;
-    height: 480px;
     border-radius: var(--md-sys-shape-corner-extra-large);
     overflow: hidden;
     border: 1px solid var(--md-sys-color-surface-container-highest);
@@ -704,12 +718,298 @@ md-tabs {
         order: -1; /* Mobilde harita üstte sabit kalsın */
         top: 72px;
         z-index: 10;
+        height: auto;
+        gap: 10px;
+    }
+    .scrolly-map-wrapper .card-media-box {
+        height: 150px;
+        flex: none;
     }
     .scrolly-map-box {
-        height: 260px;
+        height: 220px;
+        min-height: 220px;
+        flex: none;
     }
     .scrolly-steps {
         gap: 60px;
         padding-top: 20px;
     }
+}
+
+/* --- VAKA ANALİZİ & GÖRSEL KART PANELİ --- */
+.case-filter-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.case-chip {
+    background: var(--md-sys-color-surface-container);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    color: var(--md-sys-color-on-surface-variant);
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-family: 'Roboto Flex', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.case-chip.active, .case-chip:hover {
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    border-color: var(--md-sys-color-primary);
+}
+
+/* D-100 Koridor Şeridi */
+.corridor-strip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--md-sys-color-surface-container-low);
+    border: 1px solid var(--md-sys-color-surface-container-highest);
+    padding: 12px 18px;
+    border-radius: var(--md-sys-shape-corner-large);
+    margin-bottom: 20px;
+    overflow-x: auto;
+}
+
+.corridor-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--md-sys-color-primary);
+    white-space: nowrap;
+}
+
+.corridor-nodes {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.corridor-btn {
+    background: var(--md-sys-color-surface);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.corridor-btn:hover, .corridor-btn.active {
+    background: #d93025;
+    color: white;
+    border-color: #d93025;
+}
+
+/* Harita ve Görsel Kart Yan Yana */
+.case-study-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+}
+
+.case-detail-card {
+    background: var(--md-sys-color-surface-container-low);
+    border: 1px solid var(--md-sys-color-surface-container-highest);
+    border-radius: var(--md-sys-shape-corner-extra-large);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.case-image-wrapper {
+    position: relative;
+    height: 220px;
+    width: 100%;
+    background: #dde3ea;
+}
+
+.case-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.case-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: rgba(4, 30, 73, 0.85);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    backdrop-filter: blur(6px);
+}
+
+.congestion-pill {
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    background: #d93025;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+.case-detail-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.case-detail-body h3 {
+    font-family: 'Google Sans Flex', sans-serif;
+    font-size: 1.35rem;
+    color: var(--md-sys-color-on-surface);
+}
+
+.case-detail-body p {
+    font-size: 0.92rem;
+    color: var(--md-sys-color-on-surface-variant);
+    line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+    .case-study-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- KART MEDYA ALANI & M3 GALERİ MODAL --- */
+.card-media-box {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    border-radius: var(--md-sys-shape-corner-large);
+    overflow: hidden;
+    margin-bottom: 18px;
+    background-color: var(--md-sys-color-surface-container-highest);
+}
+
+.card-media-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.scrolly-card.active .card-media-box img {
+    transform: scale(1.03);
+}
+
+.gallery-trigger-btn {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: rgba(248, 250, 253, 0.92);
+    color: var(--md-sys-color-on-surface);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    backdrop-filter: blur(8px);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-family: 'Roboto Flex', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.gallery-trigger-btn:hover {
+    background-color: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+    transform: translateY(-1px);
+}
+
+.gallery-trigger-btn .material-symbols-rounded {
+    font-size: 16px;
+}
+
+/* Modal Arka Planı ve Yüzeyi */
+.gallery-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(4, 30, 73, 0.45);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.gallery-modal-backdrop.open {
+    display: flex;
+    animation: fadeIn 0.2s ease;
+}
+
+.gallery-modal-surface {
+    background: var(--md-sys-color-surface);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-extra-large);
+    width: 100%;
+    max-width: 820px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 24px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+}
+
+.gallery-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.gallery-modal-header h3 {
+    font-family: 'Google Sans Flex', sans-serif;
+    font-size: 1.3rem;
+}
+
+.gallery-close-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.gallery-close-btn:hover {
+    background: var(--md-sys-color-surface-container-highest);
+}
+
+.gallery-modal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+.gallery-modal-grid img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: var(--md-sys-shape-corner-large);
+    border: 1px solid var(--md-sys-color-surface-container-highest);
 }
